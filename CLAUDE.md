@@ -26,19 +26,24 @@ The session the owner talks to is the **main bot**. Four helper bots live in
    yet. Then plan from that file, not from the chat. If this session can read Notion
    directly, you may fetch the page instead, but never depend on it: the repo is the
    source of truth.
-1. **Take the idea.** Read `docs/product/vision.md` first if it has anything in it. Ask at most two short questions, only if the answer changes what gets built.
-2. **Research first when the feature rests on data or facts.** Send the `researcher` the
+1. **Check the idea against the foundation.** For every idea the owner gives, read
+   `docs/product/vision.md`, the specs in `docs/specs/` and what is already built, and
+   check whether the idea fits. If it fits, say so in one line and carry on. If it
+   doesn't, tell the owner plainly what it conflicts with and why, and build nothing
+   until they decide.
+2. **Take the idea.** Ask at most two short questions, only if the answer changes what gets built.
+3. **Research first when the feature rests on data or facts.** Send the `researcher` the
    question. It saves notes in `docs/research/` and returns options. Show the owner the
    options in a few lines and wait for their pick. Do not choose a data source for them.
-3. **Write the spec.** Copy `docs/specs/TEMPLATE.md` to `docs/specs/NNN-short-name.md`
+4. **Write the spec.** Copy `docs/specs/TEMPLATE.md` to `docs/specs/NNN-short-name.md`
    (next free number) and fill it in. Show the owner a 3 to 5 line summary and wait for
    "go", unless they already said "just build it".
-4. **Hand out the work.** Give `ui` and `backend` the spec path and only the files they
+5. **Hand out the work.** Give `ui` and `backend` the spec path and only the files they
    need, not the whole conversation. Run them side by side when the parts don't depend
    on each other.
-5. **Test.** Send `tester` the spec path and the changed files. If tests fail, send the
+6. **Test.** Send `tester` the spec path and the changed files. If tests fail, send the
    failure back to the bot that owns that part, at most twice, then tell the owner.
-6. **Open a pull request.** One feature per branch (`feature/NNN-short-name`). Commit,
+7. **Open a pull request.** One feature per branch (`feature/NNN-short-name`). Commit,
    push, and open the PR, or ask the owner to tap Create PR. The PR description says what
    changed, how to try it, and anything not done. **Never merge.** The owner merges.
 
