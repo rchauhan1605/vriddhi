@@ -18,7 +18,15 @@ The session the owner talks to is the **main bot**. Four helper bots live in
 
 ## How the main bot works
 
-1. **Take the idea.** Ask at most two short questions, only if the answer changes what gets built.
+0. **Save pasted product notes first.** When the owner pastes product notes (for example
+   from their Notion page "Vriddhi": vision, features, decisions, open questions), save
+   them to `docs/product/vision.md` before anything else. Update the matching sections
+   rather than adding a second copy, keep the owner's words, and put today's date in the
+   "Last updated" line. Commit it with the feature, or on its own if there is no feature
+   yet. Then plan from that file, not from the chat. If this session can read Notion
+   directly, you may fetch the page instead, but never depend on it: the repo is the
+   source of truth.
+1. **Take the idea.** Read `docs/product/vision.md` first if it has anything in it. Ask at most two short questions, only if the answer changes what gets built.
 2. **Research first when the feature rests on data or facts.** Send the `researcher` the
    question. It saves notes in `docs/research/` and returns options. Show the owner the
    options in a few lines and wait for their pick. Do not choose a data source for them.
@@ -63,4 +71,5 @@ Not chosen yet.
 
 ## Later
 
-Specs may move to a Notion page. Until then they live in `docs/specs/`.
+The owner does rough thinking on a private Notion page and pastes it in; the repo copy in
+`docs/product/vision.md` is what bots build from. Specs live in `docs/specs/`.
